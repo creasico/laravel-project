@@ -27,7 +27,7 @@ concurrency:
 jobs:
   prepare:
     name: Prepare
-    uses: projek-xyz/actions/.github/workflows/configure.yml@a84ced1eab6fac0576ed5cdd43f6ee0dfa5044a3 # main @ 2026-11-02
+    uses: projek-xyz/actions/.github/workflows/configure.yml@b8889b2415c01ca846b5865dcbacbed0439cff06 # main @ 2026-11-13
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     with:
       php-version: 8.2
@@ -37,7 +37,7 @@ jobs:
   build:
     name: Build
     needs: prepare
-    uses: projek-xyz/actions/.github/workflows/build.yml@a84ced1eab6fac0576ed5cdd43f6ee0dfa5044a3 # main @ 2026-11-02
+    uses: projek-xyz/actions/.github/workflows/build.yml@b8889b2415c01ca846b5865dcbacbed0439cff06 # main @ 2026-11-13
     secrets:
       ACCESS_TOKEN: ${{ secrets.PAT }}
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
